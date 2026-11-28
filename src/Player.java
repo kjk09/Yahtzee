@@ -15,6 +15,7 @@ public class Player {
     private int largeStraight;
     private int yahtzee;
     private int chance;
+    private int yahtzeeBonus;
 
     public Player(String name) {
         this.name = name;
@@ -31,7 +32,7 @@ public class Player {
         largeStraight = -1;
         yahtzee = -1;
         chance = -1;
-
+        yahtzeeBonus = 0;
     }
 
     public String getName() {
@@ -90,6 +91,17 @@ public class Player {
         return chance;
     }
 
+    public boolean upperBonus() {
+        int upperSum = 0;
+        for (int i : new int[]{ones, twos, threes, fours, fives, sixes}) {
+            if (i == -1) {
+                upperSum++;
+            }
+        }
+        upperSum += ones + twos + threes + fours + fives + sixes;
+        return (upperSum >= 63);
+    }
+
     public int getScore() {
         int sum = 0;
         for (int i : new int[]{ones, twos, threes, fours, fives, sixes,
@@ -101,7 +113,10 @@ public class Player {
         }
         sum += ones + twos + threes + fours + fives + sixes
                 + threeOAK + fourOAK + fullHouse + smallStraight + largeStraight
-                + yahtzee + chance;
+                + yahtzee + chance + yahtzeeBonus;
+        if (upperBonus()) {
+            sum += 35;
+        }
         return sum;
     }
 
@@ -304,6 +319,160 @@ public class Player {
         return true;
     }
 
+    public boolean scoreYahtzeeBonus(int[] dice) {
+        if (yahtzee == 0 || yahtzee == -1) {
+            return false;
+        }
+        int diceVal = dice[0];
+        for (int i : dice) {
+            if (i != diceVal) {
+                return false;
+            }
+        }
+        IO.println("Congrats! You got a bonus Yahtzee!");
+        yahtzeeBonus += 100;
+        switch (diceVal) {
+            case 1:
+                if (ones == -1) {
+                    ones = 5;
+                    IO.println("Scored as ones for 5 points.");
+                    IO.println();
+                    return true;
+                }
+                break;
+            case 2:
+                if (twos == -1) {
+                    twos = 10;
+                    IO.println("Scored as twos for 10 points.");
+                    IO.println();
+                    return true;
+                }
+                break;
+            case 3:
+                if (threes == -1) {
+                    threes = 15;
+                    IO.println("Scored as threes for 15 points.");
+                    IO.println();
+                    return true;
+                }
+                break;
+            case 4:
+                if (fours == -1) {
+                    fours = 20;
+                    IO.println("Scored as fours for 20 points.");
+                    IO.println();
+                    return true;
+                }
+                break;
+            case 5:
+                if (fives == -1) {
+                    fives = 25;
+                    IO.println("Scored as fives for 5 points.");
+                    IO.println();
+                    return true;
+                }
+                break;
+            case 6:
+                if (sixes == -1) {
+                    sixes = 30;
+                    IO.println("Scored as sixes for 30 points.");
+                    IO.println();
+                    return true;
+                }
+                break;
+        }
+        IO.println("Score as Joker in an open Lower Section category:");
+        if (threeOAK == -1) {
+            IO.println("Score as three of a kind for " + diceVal * 5 + " points");
+        }
+        if (fourOAK == -1) {
+            IO.println("Score as four of a kind for " + diceVal * 5 + " points");
+        }
+        if (fullHouse == -1) {
+            IO.println("Score as full house for 25 points");
+        }
+        if (smallStraight == -1) {
+            IO.println("Score as small straight for 30 points");
+        }
+        if (largeStraight == -1) {
+            IO.println("Score as large straight for 40 points");
+        }
+        if (chance == -1) {
+            IO.println("Score as chance for " + diceVal * 5 + " points");
+        }
+        String scoreTypeChoice;
+        while (true) {
+            scoreTypeChoice = IO.readln();
+            if (scoreTypeChoice == null) {
+                IO.println("Enter a valid choice.");
+                continue;
+            }
+            switch (scoreTypeChoice.toLowerCase()) {
+                case "three of a kind":
+                    if (threeOAK == -1) {
+                        threeOAK = diceVal * 5;
+                        IO.println("Scored as three of a kind for " + diceVal * 5 + " points");
+                        IO.println();
+                        return true;
+                    } else {
+                        IO.println("Enter a valid choice.");
+                        break;
+                    }
+                case "four of a kind":
+                    if (fourOAK == -1) {
+                        fourOAK = diceVal * 5;
+                        IO.println("Scored as four of a kind for " + diceVal * 5 + " points");
+                        IO.println();
+                        return true;
+                    } else {
+                        IO.println("Enter a valid choice.");
+                        break;
+                    }
+                case "full house":
+                    if (fullHouse == -1) {
+                        fullHouse = 25;
+                        IO.println("Scored as three of a kind for 25 points");
+                        IO.println();
+                        return true;
+                    } else {
+                        IO.println("Enter a valid choice.");
+                        break;
+                    }
+                case "small straight":
+                    if (smallStraight == -1) {
+                        smallStraight = 30;
+                        IO.println("Scored as small straight for 30 points");
+                        IO.println();
+                        return true;
+                    } else {
+                        IO.println("Enter a valid choice.");
+                    }
+                case "large straight":
+                    if (largeStraight == -1) {
+                        largeStraight = 40;
+                        IO.println("Scored as large straight for 40 points");
+                        IO.println();
+                        return true;
+                    } else {
+                        IO.println("Enter a valid choice.");
+                        break;
+                    }
+                case "chance":
+                    if (chance == -1) {
+                        chance = diceVal * 5;
+                        IO.println("Scored as chance for " + diceVal * 5 + " points");
+                        IO.println();
+                        return true;
+                    } else {
+                        IO.println("Enter a valid choice.");
+                        break;
+                    }
+                default:
+                    IO.println("Enter a valid choice.");
+            }
+        }
+    }
+
     public String validBoxes() {
         String valid = "";
         if (ones == -1) {
@@ -416,7 +585,8 @@ public class Player {
         } else {
             formattedScorecard += "Chance: " + chance + "\n";
         }
-        formattedScorecard += "Total Score: " + this.getScore();
+        formattedScorecard += "Total Score: " + this.getScore() + "\n";
+        formattedScorecard += "Upper Section Bonus: " + this.upperBonus();
         return formattedScorecard;
     }
 }
