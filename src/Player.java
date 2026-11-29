@@ -600,12 +600,12 @@ public class Player {
             formattedScorecard += "Chance: " + chance + "\n";
         }
         if (yahtzeeBonus > 0) {
-            formattedScorecard += "Yahtzee Bonus: " + yahtzeeBonus;
+            formattedScorecard += "Yahtzee Bonus: " + yahtzeeBonus + "\n";
         }
         if (upperBonus()) {
-            formattedScorecard += "Upper Section Bonus: 35";
+            formattedScorecard += "Upper Section Bonus: 35" + "\n";
         }
-        formattedScorecard += "Total Score: " + this.getScore() + "\n";
+        formattedScorecard += "Total Score: " + this.getScore();
         return formattedScorecard;
     }
 }
