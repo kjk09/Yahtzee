@@ -19,6 +19,8 @@ public class Player {
 
     public Player(String name) {
         this.name = name;
+        //In Yahtzee, a score category can be empty or filled with a 0, and these are different things.
+        // For this reason, empty score categories are considered as -1 to distinguish from categories filled with 0s.
         ones = -1;
         twos = -1;
         threes = -1;
@@ -91,6 +93,9 @@ public class Player {
         return chance;
     }
 
+    //In Yahtzee, a player gets a bonus to their score if the sum of all their upper category scores is greater than or equal to 63
+    // (the equivalent of each category having three of the given number).
+    //The sum of the upper values is manually incremented to offset the effects of empty score categories being stored as -1.
     public boolean upperBonus() {
         int upperSum = 0;
         for (int i : new int[]{ones, twos, threes, fours, fives, sixes}) {
@@ -102,6 +107,8 @@ public class Player {
         return (upperSum >= 63);
     }
 
+    //Same issue as upperBonus, if the raw values of all score categories are added before the game is over,
+    // the program will subtract points for empty categories and give a false idea of how the player is doing.
     public int getScore() {
         int sum = 0;
         for (int i : new int[]{ones, twos, threes, fours, fives, sixes,
@@ -120,7 +127,8 @@ public class Player {
         return sum;
     }
 
-
+    //This section handles the evaluation of all the different possible hands.
+    //Booleans are used to make it easy for the main method to check if an attempt to score succeeded.
 
     public boolean scoreOnes(int[] dice) {
         if (ones != -1) {
@@ -319,6 +327,12 @@ public class Player {
         return true;
     }
 
+    //This method handles the scenario in which a player rolls a Yahtzee (or five-of-a-kind) more than once in the same game.
+    //In this situation, the player gains a flat 100 point bonus, and then is able to score the hand under modified rules.
+    //If the upper section category for the number on all five dice is still open, the player must score the hand in that category.
+    //Otherwise, they choose an open lower section category, with the hand acting as a "wild"/"joker" and fulfilling the requirements
+    // for any lower section hand, with a bonus in the case of three/four of a kind
+    // (counting all five dice instead of only three/four).
     public boolean scoreYahtzeeBonus(int[] dice) {
         if (yahtzee == 0 || yahtzee == -1) {
             return false;
@@ -592,7 +606,6 @@ public class Player {
             formattedScorecard += "Upper Section Bonus: 35";
         }
         formattedScorecard += "Total Score: " + this.getScore() + "\n";
-        formattedScorecard += "Upper Section Bonus: " + this.upperBonus();
         return formattedScorecard;
     }
 }

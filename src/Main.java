@@ -24,6 +24,7 @@ void main() {
             nameCount++;
         }
     }
+    //Since there are 13 score categories, a standard game of Yahtzee will always be over in 13 turns.
     for (int turn = 0; turn < 13; turn++) {
         for (Player p : players) {
             IO.println("Player " + p.getName() + "'s turn. Current Scorecard:");
@@ -62,6 +63,8 @@ void main() {
                 }
                 d.reroll(rerollIndexes);
                 IO.println("New values:\n" + d);
+                //I could have looped the reroll segment, but I wanted a clearer indicator that the player was on their
+                // second and final reroll, which was easier to do without putting the rerolling into a loop.
                 IO.println("Reroll again? (yes/no)");
                 rerollChoice = IO.readln();
                 while (rerollChoice == null || rerollChoice.isEmpty() ||
@@ -95,6 +98,8 @@ void main() {
                 }
             }
             IO.println();
+            //Since the Yahtzee Bonus method triggers its own version of the following sequence, I skip it entirely
+            // if scoreYahtzeeBonus is true.
             if (!p.scoreYahtzeeBonus(d.getRoll())) {
                 IO.print("Choose an empty category to score roll in:\n" + p.validBoxes());
                 boolean pickedValidBox = false;
