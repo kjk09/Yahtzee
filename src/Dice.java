@@ -1,7 +1,8 @@
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Dice {
-    private int[] dice;
+    //Once initialized, dice is never reassigned, so it should be final.
+    private final int[] dice;
 
     public Dice() {
         dice = new int[5];
@@ -10,18 +11,14 @@ public class Dice {
         }
     }
 
-    public boolean reroll(int[] targets) {
-        if (targets.length > 5) {
-            return false;
-        }
+    public void reroll(int[] targets) {
         for (int i : targets) {
             dice[i] = ThreadLocalRandom.current().nextInt(1,7);
         }
-        return true;
     }
 
     public int[] getRoll() {
-        return dice;
+        return dice.clone();
     }
 
     //Wanted more control over how dice output was displayed. In the current edition, this is not extremely different
