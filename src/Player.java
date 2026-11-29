@@ -585,6 +585,12 @@ public class Player {
         } else {
             formattedScorecard += "Chance: " + chance + "\n";
         }
+        if (yahtzeeBonus > 0) {
+            formattedScorecard += "Yahtzee Bonus: " + yahtzeeBonus;
+        }
+        if (upperBonus()) {
+            formattedScorecard += "Upper Section Bonus: 35";
+        }
         formattedScorecard += "Total Score: " + this.getScore() + "\n";
         formattedScorecard += "Upper Section Bonus: " + this.upperBonus();
         return formattedScorecard;
