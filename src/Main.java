@@ -44,6 +44,7 @@ void main() {
                 String[] rerollIndexesString;
                 int[] rerollIndexes = null;
                 boolean validDiceIndex = false;
+                loopVerifyDice:
                 while (!validDiceIndex) {
                     String diceIndexChoices = IO.readln();
                     try {
@@ -55,6 +56,12 @@ void main() {
                         rerollIndexes = new int[rerollIndexesString.length];
                         for (int i = 0; i < rerollIndexesString.length; i++) {
                             rerollIndexes[i] = Integer.parseInt(rerollIndexesString[i]) - 1;
+                        }
+                        for (int i : rerollIndexes) {
+                            if (i < 0 || i > 5) {
+                                IO.println("Input valid indexes.");
+                                continue loopVerifyDice;
+                            }
                         }
                         validDiceIndex = true;
                     } catch (Exception e) {
@@ -76,6 +83,7 @@ void main() {
                     IO.println("Input the indexes (1-5, separated by spaces) of dice to reroll.");
                     rerollIndexes = null;
                     validDiceIndex = false;
+                    loopVerifyDice:
                     while (!validDiceIndex) {
                         String diceIndexChoices = IO.readln();
                         try {
@@ -87,6 +95,12 @@ void main() {
                             rerollIndexes = new int[rerollIndexesString.length];
                             for (int i = 0; i < rerollIndexesString.length; i++) {
                                 rerollIndexes[i] = Integer.parseInt(rerollIndexesString[i]) - 1;
+                            }
+                            for (int i : rerollIndexes) {
+                                if (i < 0 || i > 5) {
+                                    IO.println("Input valid indexes.");
+                                    continue loopVerifyDice;
+                                }
                             }
                             validDiceIndex = true;
                         } catch (Exception e) {
